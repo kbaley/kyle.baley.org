@@ -27,7 +27,8 @@ function decodeEntities(value: string) {
 function parseScalar(frontmatter: string, key: string) {
   const match = frontmatter.match(new RegExp(`^${key}:\\s*(.*)$`, "m"));
   if (!match) return "";
-  return decodeEntities(match[1].trim().replace(/^["']|["']$/g, ""));
+  // Only strip matching quotes wrapping the entire frontmatter value.
+  return decodeEntities(match[1].trim().replace(/^(["'])(.*)\1$/, "$2"));
 }
 
 function cleanHtml(html: string) {
